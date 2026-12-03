@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}Diabetes Risk Assessment - DiabetesCare AI{% endblock %}
+
+{% block content %}
+<div class="predict-page">
+  <div class="container predict-grid">
+    
+    <!-- Left Column: Input Form Card -->
+    <div class="form-section-card">
+      <div class="form-header">
+        <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 0.35rem;" data-i18n="formTitle">
+          Diabetes Risk Assessment
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;" data-i18n="formSubtitle">
+          Enter clinical biomarkers and lifestyle history to calculate an evidence-based diabetes risk assessment.
+        </p>
+      </div>
+
+      <!-- Quick Preset Buttons -->
+      <div class="presets-container">
+        <span class="presets-label" data-i18n="quickFillTitle">Quick Sample Fill:</span>
+        <button type="button" class="btn btn-secondary btn-sm btn-preset" data-preset="healthy" data-i18n="sampleHealthy">
+          🟢 Sample Healthy
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm btn-preset" data-preset="borderline" data-i18n="sampleBorderline">
+          🟡 Sample Borderline
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm btn-preset" data-preset="highrisk" data-i18n="sampleHighRisk">
+          🔴 Sample High Risk
+        </button>
+      </div>
+
+      <!-- Interactive Input Form -->
+      <form id="predictionForm">
+        <!-- Row 1: Gender & Age -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="genderSelect" data-i18n="labelGender">Gender</label>
+            <select id="genderSelect" class="input-control" required>
+              <option value="Female">Female</option>
+              <option value="Male" selected>Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ageInput">
+              <span data-i18n="labelAge">Age (Years)</span>
+              <span class="label-hint">0–120</span>
+            </label>
+            <input type="number" id="ageInput" class="input-control" min="0" max="120" step="1" value="45" required>
+          </div>
+        </div>
+
+        <!-- Row 2: Height & Weight (Auto-calculates BMI) -->
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="heightInput">
+              <span data-i18n="labelHeight">Height</span>
+              <span class="label-hint">cm</span>
+            </label>
+            <input type="number" id="heightInput" class="input-control" min="50" max="250" placeholder="e.g. 170" value="170">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="weightInput">
+              <span data-i18n="labelWeight">Weight</span>
+              <span class="label-hint">kg</span>
+            </label>
+            <input type="number" id="weightInput" class="input-control" min="20" max="250" placeholder="e.g. 75" value="75">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bmiInput">
+              <span data-i18n="labelBmi">BMI (kg/m²)</span>
+              <span id="bmiBadge" class="badge badge-low">Normal</span>
+            </label>
+            <input type="number" id="bmiInput" class="input-control" min="10" max="70" step="0.1" value="25.9" required>
+            <small class="label-hint" style="display:block; margin-top:0.25rem;" data-i18n="hintBmi">
+              Normal: 18.5–24.9, Overweight: 25–29.9, Obese: ≥30
+            </small>
+          </div>
+        </div>
+
+        <!-- Row 3: Glycemic Biomarkers (HbA1c & Blood Glucose) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hba1cInput">
+              <span data-i18n="labelHba1c">HbA1c Level (%)</span>
+              <span class="label-hint">3.0–15.0%</span>
+            </label>
+            <input type="number" id="hba1cInput" class="input-control" min="3.0" max="15.0" step="0.1" value="5.6" required>
+            <small class="label-hint" style="display:block; margin-top:0.25rem;" data-i18n="hintHba1c">
+              Normal: &lt;5.7%, Prediabetes: 5.7–6.4%, Diabetes: ≥6.5%
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="glucoseInput">
+              <span data-i18n="labelGlucose">Blood Glucose (mg/dL)</span>
+              <span class="label-hint">50–400 mg/dL</span>
+            </label>
+            <input type="number" id="glucoseInput" class="input-control" min="50" max="400" step="1" value="105" required>
+            <small class="label-hint" style="display:block; margin-top:0.25rem;" data-i18n="hintGlucose">
+              Fasting normal: 70–99 mg/dL, Diabetes: ≥126 mg/dL
+            </small>
+          </div>
+        </div>
+
+        <!-- Row 4: Comorbidities & Smoking History -->
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="hypertensionSelect" data-i18n="labelHypertension">Hypertension</label>
+            <select id="hypertensionSelect" class="input-control" required>
+              <option value="0" selected>No (না)</option>
+              <option value="1">Yes (হ্যাঁ)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="heartDiseaseSelect" data-i18n="labelHeartDisease">Heart Disease</label>
+            <select id="heartDiseaseSelect" class="input-control" required>
+              <option value="0" selected>No (না)</option>
+              <option value="1">Yes (হ্যাঁ)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="smokingSelect" data-i18n="labelSmoking">Smoking History</label>
+            <select id="smokingSelect" class="input-control" required>
+              <option value="never" selected>never (কখনো নয়)</option>
+              <option value="former">former (পূর্বে খেতেন)</option>
+              <option value="current">current (নিয়মিত ধূমপায়ী)</option>
+              <option value="not current">not current (বর্তমানে বাদ)</option>
+              <option value="ever">ever (অনিয়মিত)</option>
+              <option value="No Info">No Info (তথ্য নেই)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Collapsible Advanced Drawer (Year, Location, Race) -->
+        <div class="collapsible-drawer">
+          <button type="button" id="advancedToggleBtn" class="collapsible-trigger">
+            <span data-i18n="advancedTitle">Advanced Demographics (Optional)</span>
+            <span class="drawer-icon">▼</span>
+          </button>
+
+          <div id="advancedDrawer" class="collapsible-content">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="yearInput" data-i18n="labelYear">Survey Year</label>
+                <select id="yearInput" class="input-control">
+                  <option value="2015">2015</option>
+                  <option value="2016">2016</option>
+                  <option value="2018">2018</option>
+                  <option value="2019" selected>2019 (Default)</option>
+                  <option value="2020">2020</option>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="locationSelect" data-i18n="labelLocation">Location / State</label>
+                <select id="locationSelect" class="input-control">
+                  {% for loc in locations %}
+                    <option value="{{ loc }}" {% if loc == 'Alabama' %}selected{% endif %}>{{ loc }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="raceSelect" data-i18n="labelRace">Race / Ethnicity</label>
+                <select id="raceSelect" class="input-control">
+                  <option value="Caucasian" selected>Caucasian</option>
+                  <option value="AfricanAmerican">African American</option>
+                  <option value="Asian">Asian</option>
+                  <option value="Hispanic">Hispanic</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 1rem; margin-top: 1.75rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 2;" data-i18n="btnCalculate">
+            🩸 Calculate Diabetes Risk
+          </button>
+          <button type="button" id="resetFormBtn" class="btn btn-secondary" style="flex: 1;" data-i18n="btnReset">
+            🔄 Reset
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Column: Results & Explainability Card -->
+    <div class="results-card">
+      <!-- 1. Placeholder before submission -->
+      <div id="resultsPlaceholder" class="results-placeholder">
+        <div class="placeholder-icon">🩺</div>
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;" data-i18n="resultPlaceholderTitle">
+          Ready for Assessment
+        </h3>
+        <p style="font-size: 0.9rem;" data-i18n="resultPlaceholderDesc">
+          Fill in the parameters on the left and click 'Calculate Diabetes Risk' to generate your personalized clinical report.
+        </p>
+      </div>
+
+      <!-- 2. Loading Spinner -->
+      <div id="spinnerContainer" class="spinner-overlay">
+        <div class="pulse-spinner"></div>
+        <h4 style="font-size: 1.15rem; font-weight: 700;">Evaluating Multivariate Risk...</h4>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.25rem;">
+          Processing 15 biomarkers through trained Random Forest ensemble
+        </p>
+      </div>
+
+      <!-- 3. Active Results Container -->
+      <div id="resultsContainer" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.25rem; font-weight: 800;" data-i18n="resultTitle">Assessment Result</h3>
+          <span id="riskBadge" class="badge badge-low">Low Risk</span>
+        </div>
+
+        <!-- Animated SVG Circular Gauge -->
+        <div class="gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 200 200">
+            <!-- Background circle (r=80, circumf ≈ 502.65) -->
+            <circle class="gauge-bg" cx="100" cy="100" r="80"></circle>
+            <!-- Animated fill bar -->
+            <circle id="gaugeBar" class="gauge-bar" cx="100" cy="100" r="80"></circle>
+          </svg>
+          <div class="gauge-center-text">
+            <div id="gaugePercentText" class="gauge-percentage">0%</div>
+            <div class="gauge-risk-label" data-i18n="riskGaugeTitle">Estimated Risk</div>
+          </div>
+        </div>
+
+        <!-- Clinical Interpretation Summary -->
+        <p id="riskSummaryText" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; text-align: center; margin-bottom: 1.5rem;">
+          Summary loading...
+        </p>
+
+        <!-- Top Contributing Factors Breakdown -->
+        <div style="margin-top: 1.5rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;" data-i18n="contributingTitle">
+            Top Contributing Biomarkers
+          </h4>
+          <div style="height: 180px; position: relative;">
+            <canvas id="factorsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Tailored Action Plan Checklist -->
+        <div class="tips-container">
+          <h4 class="tips-title" data-i18n="personalizedTipsTitle">
+            <span>📋</span> Personalized Action Plan
+          </h4>
+          <ul id="personalizedTipsList" class="tips-list">
+            <!-- Populated dynamically via JS -->
+          </ul>
+        </div>
+
+        <!-- Report Download & Action Buttons -->
+        <div style="display: flex; gap: 0.75rem; margin-top: 2rem;">
+          <button id="printReportBtn" class="btn btn-primary btn-block btn-sm" data-i18n="btnPrintPdf">
+            🖨️ Download / Print Report
+          </button>
+          <button id="retestBtn" class="btn btn-secondary btn-sm" data-i18n="btnRetest">
+            🔄 New Test
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

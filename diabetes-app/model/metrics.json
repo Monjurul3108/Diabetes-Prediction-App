@@ -1,0 +1,335 @@
+{
+  "model_name": "RandomForestClassifier (n_estimators=300, class_weight='balanced')",
+  "training_date": "2026-11-22 21:14:58",
+  "dataset_summary": {
+    "total_rows": 100000,
+    "duplicates_removed": 14,
+    "retained_records": 99986,
+    "train_samples": 79988,
+    "test_samples": 19998,
+    "non_diabetic_count": 91486,
+    "diabetic_count": 8500,
+    "diabetic_percentage": 8.5,
+    "num_features": 15
+  },
+  "feature_order": [
+    "year",
+    "gender",
+    "age",
+    "location",
+    "race:AfricanAmerican",
+    "race:Asian",
+    "race:Caucasian",
+    "race:Hispanic",
+    "race:Other",
+    "hypertension",
+    "heart_disease",
+    "smoking_history",
+    "bmi",
+    "hbA1c_level",
+    "blood_glucose_level"
+  ],
+  "evaluation": {
+    "accuracy": 0.9655,
+    "precision": 0.8362,
+    "recall": 0.7388,
+    "f1_score": 0.7845,
+    "roc_auc": 0.9721,
+    "confusion_matrix": {
+      "true_negative": 18052,
+      "false_positive": 246,
+      "false_negative": 444,
+      "true_positive": 1256
+    },
+    "classification_report": {
+      "0": {
+        "precision": 0.9759948096885813,
+        "recall": 0.9865559077494808,
+        "f1-score": 0.9812469424362668,
+        "support": 18298.0
+      },
+      "1": {
+        "precision": 0.8362183754993342,
+        "recall": 0.7388235294117647,
+        "f1-score": 0.7845096814490943,
+        "support": 1700.0
+      },
+      "accuracy": 0.9654965496549655,
+      "macro avg": {
+        "precision": 0.9061065925939578,
+        "recall": 0.8626897185806227,
+        "f1-score": 0.8828783119426805,
+        "support": 19998.0
+      },
+      "weighted avg": {
+        "precision": 0.9641126245639828,
+        "recall": 0.9654965496549655,
+        "f1-score": 0.9645226028183953,
+        "support": 19998.0
+      }
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "hbA1c_level",
+      "importance": 0.33175,
+      "percentage": 33.18
+    },
+    {
+      "feature": "blood_glucose_level",
+      "importance": 0.25262,
+      "percentage": 25.26
+    },
+    {
+      "feature": "age",
+      "importance": 0.15612,
+      "percentage": 15.61
+    },
+    {
+      "feature": "bmi",
+      "importance": 0.09901,
+      "percentage": 9.9
+    },
+    {
+      "feature": "location",
+      "importance": 0.05102,
+      "percentage": 5.1
+    },
+    {
+      "feature": "smoking_history",
+      "importance": 0.03199,
+      "percentage": 3.2
+    },
+    {
+      "feature": "hypertension",
+      "importance": 0.0245,
+      "percentage": 2.45
+    },
+    {
+      "feature": "heart_disease",
+      "importance": 0.01584,
+      "percentage": 1.58
+    },
+    {
+      "feature": "year",
+      "importance": 0.00997,
+      "percentage": 1.0
+    },
+    {
+      "feature": "gender",
+      "importance": 0.00638,
+      "percentage": 0.64
+    },
+    {
+      "feature": "race:Asian",
+      "importance": 0.0043,
+      "percentage": 0.43
+    },
+    {
+      "feature": "race:Caucasian",
+      "importance": 0.00427,
+      "percentage": 0.43
+    },
+    {
+      "feature": "race:Hispanic",
+      "importance": 0.00426,
+      "percentage": 0.43
+    },
+    {
+      "feature": "race:AfricanAmerican",
+      "importance": 0.00411,
+      "percentage": 0.41
+    },
+    {
+      "feature": "race:Other",
+      "importance": 0.00385,
+      "percentage": 0.39
+    }
+  ],
+  "mutual_information": [
+    {
+      "feature": "hbA1c_level",
+      "score": 0.131911
+    },
+    {
+      "feature": "blood_glucose_level",
+      "score": 0.111865
+    },
+    {
+      "feature": "age",
+      "score": 0.041281
+    },
+    {
+      "feature": "bmi",
+      "score": 0.025511
+    },
+    {
+      "feature": "hypertension",
+      "score": 0.014712
+    },
+    {
+      "feature": "smoking_history",
+      "score": 0.00762
+    },
+    {
+      "feature": "heart_disease",
+      "score": 0.006514
+    },
+    {
+      "feature": "year",
+      "score": 0.00412
+    },
+    {
+      "feature": "gender",
+      "score": 0.00389
+    },
+    {
+      "feature": "location",
+      "score": 0.00291
+    }
+  ],
+  "live_trained_comparison": [
+    {
+      "model": "Random Forest (Balanced 300)",
+      "accuracy": 0.9655,
+      "precision": 0.8362,
+      "recall": 0.7388,
+      "f1_score": 0.7845,
+      "roc_auc": 0.9721
+    },
+    {
+      "model": "Random Forest (Standard 100)",
+      "accuracy": 0.9718,
+      "precision": 0.9863,
+      "recall": 0.6782,
+      "f1_score": 0.8038,
+      "roc_auc": 0.9647
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.9725,
+      "precision": 0.9824,
+      "recall": 0.6888,
+      "f1_score": 0.8098,
+      "roc_auc": 0.9776
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.951,
+      "precision": 0.7002,
+      "recall": 0.7406,
+      "f1_score": 0.7198,
+      "roc_auc": 0.8556
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9607,
+      "precision": 0.8674,
+      "recall": 0.6347,
+      "f1_score": 0.733,
+      "roc_auc": 0.9592
+    }
+  ],
+  "research_benchmarks": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9606,
+      "precision": 0.8751,
+      "recall": 0.6358,
+      "f1_score": 0.7365,
+      "roc_auc": 0.958
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9536,
+      "precision": 0.7227,
+      "recall": 0.7532,
+      "f1_score": 0.7376,
+      "roc_auc": 0.8624
+    },
+    {
+      "model": "Random Forest (Baseline)",
+      "accuracy": 0.9728,
+      "precision": 0.9869,
+      "recall": 0.6954,
+      "f1_score": 0.8159,
+      "roc_auc": 0.9782
+    },
+    {
+      "model": "Random Forest (Balanced 300)",
+      "accuracy": 0.9655,
+      "precision": 0.8362,
+      "recall": 0.7388,
+      "f1_score": 0.7845,
+      "roc_auc": 0.9721
+    },
+    {
+      "model": "Support Vector Machine",
+      "accuracy": 0.9395,
+      "precision": 1.0,
+      "recall": 0.3012,
+      "f1_score": 0.4629,
+      "roc_auc": 0.9412
+    },
+    {
+      "model": "K-Nearest Neighbors",
+      "accuracy": 0.9456,
+      "precision": 0.8468,
+      "recall": 0.4538,
+      "f1_score": 0.5909,
+      "roc_auc": 0.8845
+    },
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.9009,
+      "precision": 0.4492,
+      "recall": 0.6416,
+      "f1_score": 0.5284,
+      "roc_auc": 0.893
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.9732,
+      "precision": 0.9893,
+      "recall": 0.6977,
+      "f1_score": 0.8183,
+      "roc_auc": 0.9791
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9723,
+      "precision": 0.9544,
+      "recall": 0.7139,
+      "f1_score": 0.8168,
+      "roc_auc": 0.9789
+    },
+    {
+      "model": "CatBoost",
+      "accuracy": 0.9725,
+      "precision": 0.9609,
+      "recall": 0.711,
+      "f1_score": 0.8173,
+      "roc_auc": 0.9792
+    },
+    {
+      "model": "Stacking (XGBoost + CatBoost)",
+      "accuracy": 0.972,
+      "precision": 0.9446,
+      "recall": 0.7191,
+      "f1_score": 0.8165,
+      "roc_auc": 0.9796
+    }
+  ],
+  "stacking_ensemble": {
+    "architecture": "Base Estimators: XGBoost + CatBoost | Meta-Learner: Logistic Regression",
+    "train_accuracy": 0.9813,
+    "test_accuracy": 0.972,
+    "precision": 0.9446,
+    "recall": 0.7191,
+    "f1_score": 0.8165,
+    "roc_auc": 0.9796,
+    "cv_folds": 5,
+    "cv_mean_accuracy": 0.9701,
+    "cv_mean_roc_auc": 0.977
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DiabetesCare AI - Clinical Diabetes Risk Prediction{% endblock %}</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-icon">🩸</div>
+        <div>
+          <span data-i18n="brandName">DiabetesCare AI</span>
+          <span class="brand-badge">Clinical ML</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link" data-i18n="navHome">Home</a></li>
+        <li><a href="/predict" class="nav-link" data-i18n="navPredict">Risk Assessment</a></li>
+        <li><a href="/insights" class="nav-link" data-i18n="navInsights">Model Insights</a></li>
+        <li><a href="/about" class="nav-link" data-i18n="navAbout">About Research</a></li>
+      </ul>
+
+      <!-- Action Toggles -->
+      <div class="header-actions">
+        <!-- Language Switcher Button -->
+        <button id="langToggleBtn" class="lang-switch-btn" title="Toggle Language">
+          🌐 বাংলা
+        </button>
+
+        <!-- Dark Mode Toggle Button -->
+        <button id="themeToggleBtn" class="btn-icon" title="Toggle Theme">
+          🌙
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileNavToggle" class="btn-icon mobile-nav-toggle" title="Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Prominent Medical Disclaimer Banner -->
+  <section class="disclaimer-banner">
+    <div class="container disclaimer-inner">
+      <div class="disclaimer-icon">⚠️</div>
+      <p data-i18n="disclaimerText">
+        <strong>Educational & Research Purpose Only:</strong> This tool provides probabilistic estimates based on machine learning models and does not constitute medical diagnosis, advice, or treatment. Always consult a qualified medical professional for health decisions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 0.85rem;">
+            <div class="brand-icon" style="width:34px;height:34px;font-size:1.1rem;">🩸</div>
+            <span data-i18n="brandName">DiabetesCare AI</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+            A peer-reviewed explainable machine learning platform engineered to detect early type 2 diabetes risk using multi-biomarker clinical datasets.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="navInsights">Navigation</h4>
+          <ul>
+            <li><a href="/" data-i18n="navHome">Home</a></li>
+            <li><a href="/predict" data-i18n="navPredict">Risk Assessment</a></li>
+            <li><a href="/insights" data-i18n="navInsights">Model Insights</a></li>
+            <li><a href="/about" data-i18n="navAbout">About Research</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinical Standards</h4>
+          <ul>
+            <li><span style="color:var(--text-secondary);font-size:0.9rem;">American Diabetes Association (ADA)</span></li>
+            <li><span style="color:var(--text-secondary);font-size:0.9rem;">World Health Organization (WHO)</span></li>
+            <li><span style="color:var(--text-secondary);font-size:0.9rem;">Kaggle 100k Clinical Dataset</span></li>
+            <li><span style="color:var(--text-secondary);font-size:0.9rem;">Explainable AI (SHAP & MI)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 DiabetesCare AI Research Project. Built with Flask, Scikit-Learn & Explainable AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Controllers -->
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

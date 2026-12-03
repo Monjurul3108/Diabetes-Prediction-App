@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Model Insights & Performance - DiabetesCare AI{% endblock %}
+
+{% block content %}
+<div class="insights-page">
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="section-header" style="text-align: left; max-width: 900px; margin-bottom: 2.5rem;">
+      <div class="hero-pill" style="margin-bottom: 0.75rem;">
+        <span>📊</span> Model Performance Analytics
+      </div>
+      <h1 class="section-title" data-i18n="insightsHeroTitle">
+        Research Methodology & Model Performance
+      </h1>
+      <p class="section-subtitle" data-i18n="insightsHeroSubtitle">
+        Comprehensive benchmarking of 9 classification algorithms evaluated on the Kaggle 100k Clinical Dataset.
+      </p>
+    </div>
+
+    <!-- Overview Stat Cards -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2.5rem;">
+      <div class="card" style="padding: 1.5rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Deduplicated Records</span>
+        <h3 style="font-size: 1.85rem; font-weight: 800; color: var(--teal-600); margin: 0.25rem 0;">99,986</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">14 duplicates removed from 100k</p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Primary Model (RF 300)</span>
+        <h3 style="font-size: 1.85rem; font-weight: 800; color: var(--blue-600); margin: 0.25rem 0;">96.55%</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">Recall: 73.88% | F1: 0.7845</p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Gradient Boosting</span>
+        <h3 style="font-size: 1.85rem; font-weight: 800; color: var(--emerald-600); margin: 0.25rem 0;">97.32%</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">Precision: 98.93% | F1: 0.8183</p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Stacking Ensemble AUC</span>
+        <h3 style="font-size: 1.85rem; font-weight: 800; color: #8b5cf6; margin: 0.25rem 0;">0.9796</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">XGBoost + CatBoost Stacking</p>
+      </div>
+    </div>
+
+    <!-- Charts Row 1: Model Comparison & Global Feature Importance -->
+    <div class="charts-grid">
+      <!-- Chart 1: All Models Comparison -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3 class="chart-card-title" data-i18n="chartCompTitle">
+            Algorithm Performance Comparison
+          </h3>
+          <p class="chart-card-desc" data-i18n="chartCompDesc">
+            Accuracy, Precision, Recall, F1-Score, and ROC-AUC on 20,000 stratified test records.
+          </p>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="modelsComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Feature Importance -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3 class="chart-card-title" data-i18n="chartFeatTitle">
+            Global Feature Importance (Random Forest)
+          </h3>
+          <p class="chart-card-desc" data-i18n="chartFeatDesc">
+            Percentage contribution of each biomarker to model decision splits.
+          </p>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="featureImportanceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Confusion Matrix & Research Methodology Summary -->
+    <div class="charts-grid">
+      <!-- Confusion Matrix Card -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3 class="chart-card-title" data-i18n="cmTitle">
+            Random Forest Confusion Matrix
+          </h3>
+          <p class="chart-card-desc" data-i18n="cmDesc">
+            Evaluating true positive vs false alarm trade-offs on 19,998 stratified test cases.
+          </p>
+        </div>
+
+        <div class="cm-container">
+          <div class="cm-matrix-grid">
+            <div></div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">PRED: NO (0)</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">PRED: YES (1)</div>
+
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); writing-mode:vertical-rl; transform:rotate(180deg); text-align:center;">
+              ACTUAL: NO (0)
+            </div>
+            <div class="cm-cell cm-cell-tn">
+              <span id="cmTN" class="cm-num">18,052</span>
+              <span class="cm-label">True Negative</span>
+            </div>
+            <div class="cm-cell cm-cell-fp">
+              <span id="cmFP" class="cm-num">246</span>
+              <span class="cm-label">False Positive</span>
+            </div>
+
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); writing-mode:vertical-rl; transform:rotate(180deg); text-align:center;">
+              ACTUAL: YES (1)
+            </div>
+            <div class="cm-cell cm-cell-fn">
+              <span id="cmFN" class="cm-num">444</span>
+              <span class="cm-label">False Negative</span>
+            </div>
+            <div class="cm-cell cm-cell-tp">
+              <span id="cmTP" class="cm-num">1,256</span>
+              <span class="cm-label">True Positive</span>
+            </div>
+          </div>
+
+          <div id="cmSummaryStats" style="text-align: center; font-size: 0.88rem; color: var(--text-secondary); background: var(--bg-surface-alt); padding: 0.75rem; border-radius: var(--radius-sm);">
+            Evaluating test dataset...
+          </div>
+        </div>
+      </div>
+
+      <!-- Research Methodology Card -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3 class="chart-card-title">Research Methodology & Ensemble Design</h3>
+          <p class="chart-card-desc">Overview of pipeline design from research paper notebook</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
+          <div>
+            <strong style="color:var(--text-main);">1. Data Cleaning & Stratification:</strong><br>
+            The raw 100,000 dataset contained 14 duplicate rows which were safely purged to prevent data leakage. Stratified 80/20 splitting preserved the 8.5% positive diabetic prevalence across train and test sets.
+          </div>
+          <div>
+            <strong style="color:var(--text-main);">2. Encoding & Feature Alignment:</strong><br>
+            Categorical columns (<code>gender</code>, <code>location</code>, <code>smoking_history</code>) were alphabetical label-encoded and serialized with joblib to ensure exact feature parity at inference time.
+          </div>
+          <div>
+            <strong style="color:var(--text-main);">3. Stacking Ensemble Experiment:</strong><br>
+            A two-stage stacking meta-classifier combined XGBoost and CatBoost predictions as level-0 learners with Logistic Regression as the final meta-learner, achieving a <strong>0.9796 ROC-AUC</strong> with 5-fold cross-validation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparative Benchmark Data Table -->
+    <div class="table-card">
+      <div style="margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 700;" data-i18n="tableTitle">
+          Comparative Algorithm Performance Benchmark Table
+        </h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem;">
+          Evaluating 9 baseline classifiers and stacked ensemble models on stratified test data.
+        </p>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="thModel">Algorithm / Model</th>
+            <th data-i18n="thAccuracy">Accuracy</th>
+            <th data-i18n="thPrecision">Precision</th>
+            <th data-i18n="thRecall">Recall</th>
+            <th data-i18n="thF1">F1-Score</th>
+            <th data-i18n="thAuc">ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody id="benchmarkTableBody">
+          <!-- Populated dynamically via JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}

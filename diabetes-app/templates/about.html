@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}About Research - DiabetesCare AI{% endblock %}
+
+{% block content %}
+<div class="about-page">
+  <div class="container">
+    
+    <div class="about-hero">
+      <div class="hero-pill" style="margin-bottom: 0.75rem;">
+        <span>📄</span> Academic Paper & Implementation
+      </div>
+      <h1 class="section-title" data-i18n="aboutTitle">
+        About DiabetesCare AI Research
+      </h1>
+      <p class="section-subtitle" data-i18n="aboutSubtitle">
+        An Explainable Machine Learning Framework for Diabetes Prediction Using Clinical and Demographic Features.
+      </p>
+    </div>
+
+    <!-- Paper Abstract Card -->
+    <div class="about-card">
+      <h3>Abstract & Research Motivation</h3>
+      <p>
+        Diabetes mellitus is a rapidly escalating global metabolic disorder characterized by chronic hyperglycemia resulting from defects in insulin secretion, insulin action, or both. Early identification of individuals at high risk allows for timely preventive lifestyle interventions that have been shown to halt or substantially delay disease progression.
+      </p>
+      <p>
+        This research investigates the predictive efficacy of nine machine learning algorithms and ensemble stacking frameworks applied to a large-scale clinical dataset of 100,000 records. By combining high-accuracy classification with explainable AI techniques (SHAP values and Mutual Information scoring), the system bridges the gap between complex black-box predictive models and clinical interpretability.
+      </p>
+    </div>
+
+    <!-- Dataset Card -->
+    <div class="about-card">
+      <h3>Dataset Specifications & Preprocessing</h3>
+      <p>
+        The study utilizes the publicly available <strong>Comprehensive Diabetes Clinical Dataset (100,000 rows)</strong> originally curated from health indicators surveys:
+      </p>
+      <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary); line-height: 1.8;">
+        <li><strong>Initial Records:</strong> 100,000 rows across 16 columns (15 predictors + target).</li>
+        <li><strong>Deduplication:</strong> 14 exact duplicate rows were detected and purged, yielding 99,986 pristine patient records.</li>
+        <li><strong>Target Distribution:</strong> 91,486 negative controls (91.5%) and 8,500 confirmed diabetic cases (8.5%), representing natural real-world class imbalance.</li>
+        <li><strong>Input Features (15):</strong> <code>year</code>, <code>gender</code>, <code>age</code>, <code>location</code>, <code>race:AfricanAmerican</code>, <code>race:Asian</code>, <code>race:Caucasian</code>, <code>race:Hispanic</code>, <code>race:Other</code>, <code>hypertension</code>, <code>heart_disease</code>, <code>smoking_history</code>, <code>bmi</code>, <code>hbA1c_level</code>, <code>blood_glucose_level</code>.</li>
+        <li><strong>Validation Scheme:</strong> Stratified 80/20 train/test split (random state 42) preserving class prevalence across evaluation partitions.</li>
+      </ul>
+    </div>
+
+    <!-- Explainability & Clinical Drivers Card -->
+    <div class="about-card">
+      <h3>Explainable AI (XAI) & Biomarker Ranking</h3>
+      <p>
+        High predictive accuracy is insufficient in medical informatics without clinical explainability. Both Gini impurity metrics and Mutual Information analysis established that:
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0;">
+        <div style="background: var(--bg-surface-alt); padding: 1rem; border-radius: var(--radius-sm); text-align: center;">
+          <h4 style="color: var(--teal-600); font-size: 1.4rem; font-weight: 800;">33.2%</h4>
+          <span style="font-size: 0.85rem; font-weight: 600;">HbA1c Importance</span>
+        </div>
+        <div style="background: var(--bg-surface-alt); padding: 1rem; border-radius: var(--radius-sm); text-align: center;">
+          <h4 style="color: var(--blue-600); font-size: 1.4rem; font-weight: 800;">25.3%</h4>
+          <span style="font-size: 0.85rem; font-weight: 600;">Blood Glucose</span>
+        </div>
+        <div style="background: var(--bg-surface-alt); padding: 1rem; border-radius: var(--radius-sm); text-align: center;">
+          <h4 style="color: var(--amber-600); font-size: 1.4rem; font-weight: 800;">15.6%</h4>
+          <span style="font-size: 0.85rem; font-weight: 600;">Age Contribution</span>
+        </div>
+      </div>
+      <p>
+        These algorithmic weightings correspond directly with established clinical consensus from the American Diabetes Association (ADA), which considers glycosylated hemoglobin and fasting glucose the principal biochemical hallmarks of insulin dysregulation.
+      </p>
+    </div>
+
+    <!-- Ethics & Privacy Card -->
+    <div class="about-card">
+      <h3>Ethical AI & Data Privacy Architecture</h3>
+      <p>
+        Patient privacy is a fundamental human right. DiabetesCare AI follows a strict <strong>Zero Data Retention</strong> policy:
+      </p>
+      <ul style="margin-left: 1.5rem; color: var(--text-secondary); line-height: 1.8;">
+        <li>Health parameters entered into the Risk Assessment form are processed entirely in-memory for inference and immediately discarded.</li>
+        <li>No databases, tracking cookies, or third-party analytical pixels log personal biometric inputs.</li>
+        <li>Prediction generation happens in real time with end-to-end security over local execution.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}DiabetesCare AI - Research-Backed Diabetes Risk Intelligence{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-pill">
+        <span>🔬</span>
+        <span data-i18n="heroPill">Research-Grade Explainable AI</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-i18n="heroTitlePrefix">Early Diabetes Risk Prediction with </span>
+        <span class="gradient-text" data-i18n="heroTitleGradient">Clinical Precision</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Empowering preventive healthcare with machine learning models trained on 100,000 clinical records. Instant, transparent, and patient-first risk intelligence.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/predict" class="btn btn-primary" data-i18n="btnCheckRisk">
+          🩸 Check My Risk
+        </a>
+        <a href="/insights" class="btn btn-secondary" data-i18n="btnViewInsights">
+          📊 View Research Insights
+        </a>
+      </div>
+
+      <!-- Live Clinical Statistics Grid -->
+      <div class="hero-stats-row">
+        <div class="stat-item">
+          <h3 data-i18n="statRecords">100k</h3>
+          <p data-i18n="statRecordsDesc">Clinical Records</p>
+        </div>
+        <div class="stat-item">
+          <h3 data-i18n="statAccuracy">{{ accuracy }}%</h3>
+          <p data-i18n="statAccuracyDesc">Model Accuracy</p>
+        </div>
+        <div class="stat-item">
+          <h3 data-i18n="statAuc">0.98</h3>
+          <p data-i18n="statAucDesc">Stacking ROC-AUC</p>
+        </div>
+        <div class="stat-item">
+          <h3 data-i18n="statFeatures">15</h3>
+          <p data-i18n="statFeaturesDesc">Clinical Biomarkers</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Visual Preview Card -->
+    <div class="hero-visual">
+      <div class="hero-card-preview">
+        <div class="hero-card-header">
+          <span style="font-weight:700; font-size:1.05rem;">Clinical Risk Assessment</span>
+          <span class="badge badge-low">Verified Model</span>
+        </div>
+
+        <div class="mock-gauge">
+          <div class="mock-gauge-val">12.4%</div>
+          <div class="mock-gauge-label">Estimated 10-Year Diabetes Risk</div>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.65rem;">
+          <div class="factor-item">
+            <span class="factor-name">HbA1c Level (5.1%)</span>
+            <span class="badge badge-low">Optimal</span>
+          </div>
+          <div class="factor-item">
+            <span class="factor-name">Fasting Glucose (92 mg/dL)</span>
+            <span class="badge badge-low">Normal</span>
+          </div>
+          <div class="factor-item">
+            <span class="factor-name">Body Mass Index (22.8)</span>
+            <span class="badge badge-low">Healthy</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <a href="/predict" class="btn btn-primary btn-block btn-sm" data-i18n="btnCheckRisk">
+            Assess Your Risk Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Feature Cards Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="featuresSectionTitle">Why DiabetesCare AI?</h2>
+      <p class="section-subtitle" data-i18n="featuresSectionSubtitle">
+        Bridging peer-reviewed medical research with modern, patient-first web intelligence.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">🌲</div>
+        <h3 data-i18n="feature1Title">Clinical Machine Learning</h3>
+        <p data-i18n="feature1Desc">
+          Trained on 99,986 deduplicated patient records using Random Forest, Gradient Boosting, and Stacking ensembles with stratified validation.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">🔍</div>
+        <h3 data-i18n="feature2Title">Explainable Biomarkers</h3>
+        <p data-i18n="feature2Desc">
+          Transparent insights identifying your key physiological risk drivers (HbA1c, glucose, BMI, and demographics) based on feature importance.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">🛡️</div>
+        <h3 data-i18n="feature3Title">Zero Data Retention</h3>
+        <p data-i18n="feature3Desc">
+          Strict privacy-by-design. Your biometric and personal health inputs are never stored, logged, or shared across servers.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Step Interactive Workflow -->
+<section class="workflow-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="howTitle">How It Works</h2>
+      <p class="section-subtitle" data-i18n="howSubtitle">
+        Simple, transparent 3-step predictive workflow.
+      </p>
+    </div>
+
+    <div class="workflow-steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h4 data-i18n="step1Title">1. Input Biomarkers</h4>
+        <p data-i18n="step1Desc">
+          Enter standard metabolic readings including blood glucose, HbA1c, BMI, and medical history.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h4 data-i18n="step2Title">2. Ensemble Scoring</h4>
+        <p data-i18n="step2Desc">
+          Our 300-tree balanced Random Forest evaluates multivariate correlations across 15 clinical parameters.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h4 data-i18n="step3Title">3. Actionable Care Plan</h4>
+        <p data-i18n="step3Desc">
+          Receive an instant circular risk gauge, contributing factor breakdown, and physician-aligned lifestyle tips.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3.5rem;">
+      <a href="/predict" class="btn btn-primary" data-i18n="btnCheckRisk">
+        🩸 Start Risk Assessment
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
